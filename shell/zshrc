@@ -241,7 +241,7 @@ function kxsec(){
   #if second parameter is set change tmpl
   if [ -n "$2" ]; then
     tmpl="{{ index .data \"$2\"| base64decode }}"
-  fi
+ fi
   k get secret $1  -o go-template="$tmpl" 
 }
 
@@ -313,9 +313,9 @@ export XDG_CONFIG_HOME=~/.xdg
 
 alias bashly='docker run --rm -it --user $(id -u):$(id -g) --volume "$PWD:/app" dannyben/bashly'
 createProjectAliases2() {
- eval "alias mercedes-benz='cd $HOME/projects/mercedes-benz'"
-  
-  for orgdir in $HOME/projects/mercedes-benz/*;
+  orgid=$1
+
+  for orgdir in $HOME/projects/$orgid/*;
   do
     #echo "Orgdir loop $orgdir"
     organame=$(basename $orgdir)
@@ -346,29 +346,10 @@ createProjectAliases2() {
 
 
 
-createProjectAliases() {
-for directory in $HOME/projects/*/*/*
-do  
-  orgapath=$(echo $directory | xargs dirname)
-  orga=$( echo $orgapath | xargs basename)
-  githubsourcefolder=$(echo $directory | xargs dirname | xargs dirname )
-  githubsource=$(echo $githubsourcefolder | xargs basename )
-  project=$(echo $directory | xargs -n 1 basename)
-  orgalias="alias $orga='cd $orgapath'"
-  projectalias="alias $project='cd $directory'"
-  sourcealias="alias $githubsource='cd $githubsourcefolder'"
-  #echo $orga
-  #echo "Creating alias $projectalias"
-  #echo "Creating alias $orgalias"
-  eval $projectalias
-  eval $sourcealias
-  #eval $sourcealias
-  eval $orgalias
 
-done
-}
 if [ -d "$HOME/projects" ]; then
- createProjectAliases2
+ ##createProjectAliases2 "mercedes-benz"
+ createProjectAliases2 "mercedes-benz-ghe"
 fi
 
 # Generated for envman. Do not edit.
@@ -378,6 +359,7 @@ fi
 #alias ruby="/opt/homebrew/Cellar/ruby/3.2.2_1/bin/ruby"
 #alias gem="/opt/homebrew/Cellar/ruby/3.2.2_1/bin/gem"
 alias ghmb="GH_HOST=git.i.mercedes-benz.com gh"
+alias ghmbc="GH_HOST=mercedes-benz.ghe.com gh"
 export GIT_EXTERNAL_DIFF=difft git diff
  #To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 #[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -385,7 +367,7 @@ export GIT_EXTERNAL_DIFF=difft git diff
 export SDKMAN_DIR="/Users/tganste/.sdkman"
 [[ -s "/Users/tganste/.sdkman/bin/sdkman-init.sh" ]] && source "/Users/tganste/.sdkman/bin/sdkman-init.sh"
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
-alias vaultmb="vault -address=https://hcvault.app.corpintra.net/ -namespace=dp"
+alias vaultmb="VAULT_ADDR=https://secrets.s3.app.corpintra.net/ vault"
 
 #export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 alias docker-compose="docker compose"
@@ -402,6 +384,12 @@ export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 . ~/.asdf/plugins/golang/set-env.zsh
 
-
-compdef _myksecret myksecret
+export PATH=$GOBIN:$PATH
 source /Users/TGANSTE/.config/mbos/mbos_do_completion_zsh.sh
+export RANCHER_URL=https://rancher.pdm.cloud.corpintra.net/
+export RANCHER_TOKEN=$(cat ~/.rancher/token)
+export BD_TOKEN=$(cat ~/.blackduck/token)
+export SONAR_TOKEN=$(cat ~/.sonar/token)
+export NEXUS_TOKEN=$(cat ~/.nexus/token)
+export GRAFANA_TOKEN=$(cat ~/.grafana/config.json | jq -r '.token')
+export GRAFANA_URL=$(cat ~/.grafana/config.json | jq -r '.url')  
