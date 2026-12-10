@@ -390,6 +390,21 @@ export RANCHER_URL=https://rancher.pdm.cloud.corpintra.net/
 export RANCHER_TOKEN=$(cat ~/.rancher/token)
 export BD_TOKEN=$(cat ~/.blackduck/token)
 export SONAR_TOKEN=$(cat ~/.sonar/token)
+export SONARQUBE_TOKEN=$(cat ~/.sonar/token)
+export GITHUB_MCP_TOKEN=$(gh auth --hostname mercedes-benz.ghe.com token)
 export NEXUS_TOKEN=$(cat ~/.nexus/token)
 export GRAFANA_TOKEN=$(cat ~/.grafana/config.json | jq -r '.token')
 export GRAFANA_URL=$(cat ~/.grafana/config.json | jq -r '.url')  
+alias kubectl-oidc_login="kubelogin"
+export VAULT_ADDR=https://secrets.s3.app.corpintra.net/
+
+# keybinding for oeping vim in current dir
+function open_vim() {
+  zle -I
+  vi
+  zle reset-prompt
+}
+
+zle -N open_vim
+bindkey '^V' open_vim
+export NODE_EXTRA_CA_CERTS=~/Corp-Root-CA-G2-G3.crt
