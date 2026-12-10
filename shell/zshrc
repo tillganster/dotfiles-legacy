@@ -364,8 +364,8 @@ export GIT_EXTERNAL_DIFF=difft git diff
  #To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 #[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="/Users/tganste/.sdkman"
-[[ -s "/Users/tganste/.sdkman/bin/sdkman-init.sh" ]] && source "/Users/tganste/.sdkman/bin/sdkman-init.sh"
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 alias vaultmb="VAULT_ADDR=https://secrets.s3.app.corpintra.net/ vault"
 
@@ -407,4 +407,3 @@ function open_vim() {
 
 zle -N open_vim
 bindkey '^V' open_vim
-export NODE_EXTRA_CA_CERTS=~/Corp-Root-CA-G2-G3.crt
